@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Aghanib Consulting</title>
+  <style>
+    :root {
+      --vert: #0d9f4f;
+      --vert-fonce: #087338;
+      --bleu: #1b88d6;
+      --fond: #f4f7f6;
+      --texte: #1f2933;
+      --blanc: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--vert-fonce), var(--vert));
+      color: var(--blanc);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: 0.5px; }
+    header p { margin: 0 0 18px; color: #e6f7ee; font-weight: 500; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    nav a {
+      color: var(--blanc);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover, nav a.active { background: var(--bleu); }
+    main {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--blanc);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--bleu);
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--vert);
+      font-size: 1.3rem;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--vert);
+      color: var(--blanc);
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .cta:hover { background: var(--bleu); }
+    footer {
+      background: var(--vert-fonce);
+      color: var(--blanc);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.9rem;
+    }
+    footer a { color: #bfe6ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AGHANIB CONSULTING</h1>
+    <p>Nos prestations &amp; formations</p>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Formation en gestion de projets humanitaires et numériques</h2>
+      <p>
+        Renforcement des capacités pour les équipes d'ONG, associations et porteurs de projets :
+        planification, pilotage opérationnel, outils numériques collaboratifs et gestion axée sur les résultats.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Conception et mise en œuvre de systèmes de collecte de données</h2>
+      <p>
+        Déploiement d'outils mobiles de collecte terrain, structuration des bases de données et
+        formation des enquêteurs pour garantir des données fiables et exploitables rapidement.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Analyse avancée des données et intelligence décisionnelle</h2>
+      <p>
+        Nettoyage, traitement statistique et création de tableaux de bord clairs pour faciliter
+        la prise de décision stratégique et le reporting auprès des bailleurs.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Suivi et évaluation (M&amp;E) des projets de développement</h2>
+      <p>
+        Élaboration de cadres logiques, indicateurs de performance, plans de suivi-évaluation
+        et appui aux évaluations d'impact socio-économique et environnemental.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Accompagnement visa étudiant pour le Maroc</h2>
+      <p>
+        Orientation académique, préparation du dossier de candidature et suivi administratif
+        pour les étudiants souhaitant poursuivre leurs études au Maroc (<em>Get your study visa in Morocco</em>).
+      </p>
+      <a class="cta" href="contact.html">Demander un renseignement ou un devis</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Aghanib Consulting — Bamako - Sirakoro, derrière l'Énergie ·
+    <a href="contact.html">Nous contacter</a>
+  </footer>
+</body>
+</html>
 
