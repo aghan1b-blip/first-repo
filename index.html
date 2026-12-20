@@ -1,6 +1,446 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aghanib Consulting — Gestion de projets, Données, M&E & Conseil</title>
+  <style>
+    :root {
+      --navy: #1b4f72;
+      --blue: #2874a6;
+      --green: #1e8449;
+      --soft: #eaf2f8;
+      --bg: #f6f8fa;
+      --text: #1f2937;
+      --muted: #5b6775;
+      --border: #d5dde5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .5px; color: #fff; }
+    .brand span { display: block; font-size: .78rem; font-weight: 400; color: #cde3f3; }
+    nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: #eef6fc; font-size: .95rem; font-weight: 500; }
+    nav a:hover { color: #82e0aa; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 64px 0;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .85rem;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: #e6f2fa; font-size: 1.05rem; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid #fff; }
+    .legal-card {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 10px;
+      padding: 20px;
+      font-size: .92rem;
+    }
+    .legal-card h2 { font-size: 1rem; margin-bottom: 10px; color: #d4efdf; }
+    .legal-card li { list-style: none; margin-bottom: 6px; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title { font-size: 1.65rem; color: var(--navy); margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 760px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(27,79,114,.05);
+    }
+    .card h3 { color: var(--navy); font-size: 1.1rem; margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: var(--text); font-size: .95rem; }
+    .card li { margin-bottom: 6px; }
+
+    .kpi { text-align: center; background: var(--soft); border-color: #b8d4e8; }
+    .kpi strong { display: block; font-size: 1.7rem; color: var(--navy); }
+    .kpi span { font-size: .9rem; color: var(--muted); }
+
+    /* Proposal builder */
+    .builder { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+    label { display: block; font-weight: 600; font-size: .9rem; color: var(--navy); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .95rem;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) td { background: #f9fbfd; }
+
+    /* Testimonials */
+    blockquote {
+      background: #fff;
+      border-left: 4px solid var(--green);
+      padding: 18px 20px;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-style: italic;
+    }
+    cite { display: block; margin-top: 8px; font-style: normal; font-weight: 600; color: var(--navy); font-size: .9rem; }
+
+    footer {
+      background: var(--navy);
+      color: #dcebf5;
+      padding: 28px 0;
+      font-size: .9rem;
+    }
+    .footer-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .builder, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#accueil">
+        AGHANIB CONSULTING
+        <span>« Une opportunité d’apprendre auprès des experts »</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#references">Références</a></li>
+          <li><a href="#propositions">Propositions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Cabinet de conseil, formation &amp; solutions numériques</div>
+        <h1>Gestion de projets, données, suivi-évaluation (M&amp;E / SERA) &amp; prestations</h1>
+        <p>
+          Nous renforçons les capacités locales et appuyons les initiatives socio-économiques,
+          humanitaires et environnementales grâce à des méthodes éprouvées et des outils numériques modernes.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#propositions">Préparer une proposition</a>
+          <a class="btn btn-outline" href="#services">Découvrir les 4 pôles</a>
+        </div>
+      </div>
+      <div class="legal-card">
+        <h2>Identité légale &amp; direction</h2>
+        <ul>
+          <li><strong>Statut :</strong> Entreprise Individuelle</li>
+          <li><strong>RCCM :</strong> MA.BKO.2024.A.1796 (20/02/2024)</li>
+          <li><strong>NINA :</strong> 32409191889017B</li>
+          <li><strong>NIF :</strong> 084149032M</li>
+          <li><strong>Promoteur :</strong> Moussa Ag HAMADI (Master S&amp;E — INTEC-SUP)</li>
+          <li><strong>Zone :</strong> Bamako (Sotuba / Sirakoro Méguetana) &amp; régions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="container">
+      <h2 class="section-title">Qui sommes-nous ?</h2>
+      <p class="section-sub">
+        Fondé en février 2024 à Bamako, Aghanib Consulting capitalise une expertise en gestion de projets
+        humanitaires, ingénierie de formation, suivi-évaluation et communication visuelle.
+      </p>
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="card kpi"><strong>200+</strong><span>Participants formés (24 mois)</span></div>
+        <div class="card kpi"><strong>10+</strong><span>Pays couverts</span></div>
+        <div class="card kpi"><strong>95%</strong><span>Satisfaction client</span></div>
+        <div class="card kpi"><strong>40/35/25%</strong><span>Projets / Données / S&amp;E</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Formats de formation</h3>
+          <ul>
+            <li><strong>Présentiel :</strong> groupes restreints (5 à 20 participants) en salles équipées.</li>
+            <li><strong>À distance :</strong> Zoom, Microsoft Teams ou Google Meet + modules asynchrones sur Drive.</li>
+            <li><strong>Intra-entreprise :</strong> sessions sur mesure dans les locaux des ONG ou entreprises.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Témoignages</h3>
+          <blockquote style="margin-bottom: 12px;">
+            « Grâce à Aghanib Consulting, nous avons pu améliorer notre système de collecte de données et mesurer l’impact réel de nos projets. »
+            <cite>Directeur d’une ONG humanitaire</cite>
+          </blockquote>
+          <blockquote>
+            « Leur expertise en suivi-évaluation nous a permis d’identifier des écarts et d’ajuster nos stratégies en temps réel. »
+            <cite>Chargé S&amp;E d’une ONG humanitaire</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">Nos 4 pôles de services</h2>
+      <p class="section-sub">Une offre intégrée couvrant le cycle complet du projet, du cadrage au reporting exécutif.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Formation en gestion de projets humanitaires &amp; numériques</h3>
+          <ul>
+            <li>Outils et méthodologies modernes, gestion en contextes d’urgence et ressources limitées.</li>
+            <li>MS Project, Trello, logiciel VUE, Visual Paradigm, matrices RACI, OBS et WBS.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Conception de systèmes de collecte de données</h3>
+          <ul>
+            <li>Déploiement en environnements complexes et formation des équipes locales.</li>
+            <li>KoBoToolbox, ODK (Open Data Kit) et applications mobiles personnalisées.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Analyse avancée des données &amp; intelligence décisionnelle</h3>
+          <ul>
+            <li>Analyses qualitatives et quantitatives orientées décision stratégique.</li>
+            <li>Excel, Power BI, Tableau, R et Python pour tableaux de bord interactifs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Suivi-évaluation (M&amp;E / SERA) &amp; prestations associées</h3>
+          <ul>
+            <li>Cadres M&amp;E, outils de collecte, KPI alignés sur les ODD et évaluations d’impact.</li>
+            <li>Design graphique &amp; visibilité : affiches, bâches, flyers, logos et supports institutionnels.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="container">
+      <h2 class="section-title">Références &amp; expériences capitalisées</h2>
+      <p class="section-sub">Synthèse des missions, modules pédagogiques et prestations documentés par le cabinet.</p>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mission / Programme</th>
+              <th>Période &amp; Zone</th>
+              <th>Réalisations clés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Formation certifiante MEAL / SERA &amp; Gestion de Projets (1ère Éd.)</strong></td>
+              <td>2025 — Multi-pays (Mali, Sénégal, Bénin, RDC, Burundi, Cameroun, Guinée, Haïti)</td>
+              <td>Inscriptions et évaluations digitalisées, modules pratiques en ligne.</td>
+            </tr>
+            <tr>
+              <td><strong>Module « Les outils pratiques de gestion des projets »</strong></td>
+              <td>2025–2026 — Support propriétaire</td>
+              <td>MS Project, VUE, RACI, KoBoToolbox, Visual Paradigm, Trello, OBS, WBS.</td>
+            </tr>
+            <tr>
+              <td><strong>Projet d’Appui à l’Assistance Humanitaire des PDI</strong></td>
+              <td>2025 — Gao (Tin Aoukert, Bourem) &amp; Ménaka (avec IKEWAN ART)</td>
+              <td>Cadrage de 256 ménages vulnérables, kits alimentaires, suivi-évaluation et budget.</td>
+            </tr>
+            <tr>
+              <td><strong>Prestations graphiques &amp; supports de communication</strong></td>
+              <td>Octobre 2026 — Agence Al Ghufran (Bamako)</td>
+              <td>Affiches destinations, carte du monde, compagnies internationales, collage et bâche.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="propositions" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <h2 class="section-title">Plan de proposition &amp; simulation rapide</h2>
+      <p class="section-sub">
+        Générez un aperçu structuré (TdR, chronogramme et canevas financier en FCFA) avant de finaliser votre document Word.
+      </p>
+      <div class="builder">
+        <div class="card">
+          <h3>Paramètres de la mission</h3>
+          <label for="missionTitle">Intitulé de la mission</label>
+          <input id="missionTitle" type="text" value="Renforcement des capacités M&amp;E et collecte KoBoToolbox" />
+
+          <label for="clientName">Client / Partenaire</label>
+          <input id="clientName" type="text" value="ONG / Institution partenaire" />
+
+          <label for="durationWeeks">Durée estimée (semaines)</label>
+          <select id="durationWeeks">
+            <option value="2">2 semaines</option>
+            <option value="4" selected>4 semaines</option>
+            <option value="8">8 semaines</option>
+          </select>
+
+          <label for="daysCount">Jours d’expertise / formation</label>
+          <input id="daysCount" type="number" value="10" min="1" />
+
+          <label for="dailyRate">Tarif journalier indicatif (FCFA)</label>
+          <input id="dailyRate" type="number" value="75000" min="0" step="5000" />
+
+          <button class="btn btn-primary" type="button" onclick="updateProposal()">Actualiser l’aperçu</button>
+        </div>
+
+        <div class="card" id="proposalPreview">
+          <h3>Aperçu de la proposition</h3>
+          <p id="previewMeta" style="margin-bottom:12px; color:var(--muted);"></p>
+          <table style="margin-bottom:14px;">
+            <thead>
+              <tr><th>Phase</th><th>Livrable attendu</th><th>Échéance</th></tr>
+            </thead>
+            <tbody id="previewSchedule"></tbody>
+          </table>
+          <table>
+            <thead>
+              <tr><th>Rubrique financière</th><th>Montant estimé (FCFA)</th></tr>
+            </thead>
+            <tbody id="previewBudget"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Coordonnées</h3>
+          <p><strong>Tél. / Orange Money :</strong> +223 72 98 14 45</p>
+          <p><strong>E-mail :</strong> aghanibconsulting@gmail.com</p>
+          <p><strong>Adresse :</strong> Sotuba / Sirakoro Méguetana, Bamako, Mali</p>
+        </div>
+        <div class="card">
+          <h3>Réseaux professionnels</h3>
+          <p><a href="https://www.linkedin.com/company/aghanib-consulting" target="_blank" rel="noopener">LinkedIn — Aghanib Consulting</a></p>
+          <p><a href="https://www.facebook.com/aghanib-consulting" target="_blank" rel="noopener">Facebook — Aghanib Consulting</a></p>
+        </div>
+        <div class="card">
+          <h3>Modalités de règlement</h3>
+          <p>Virement bancaire, espèces ou Orange Money. Délai standard : 30 jours après réception de facture (ou échéancier contractuel).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>© 2026 Aghanib Consulting — RCCM MA.BKO.2024.A.1796 • NINA 32409191889017B • NIF 084149032M</div>
+      <div><a href="#accueil" style="color:#82e0aa;">Haut de page</a></div>
+    </div>
+  </footer>
+
+  <script>
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+    function updateProposal() {
+      const title = document.getElementById("missionTitle").value.trim() || "Mission de conseil";
+      const client = document.getElementById("clientName").value.trim() || "Client";
+      const weeks = Number(document.getElementById("durationWeeks").value);
+      const days = Number(document.getElementById("daysCount").value);
+      const rate = Number(document.getElementById("dailyRate").value);
+
+      document.getElementById("previewMeta").textContent =
+        `Mission : ${title} | Client : ${client} | Durée : ${weeks} semaines`;
+
+      const wMid = Math.max(1, Math.round(weeks / 2));
+      const phases = [
+        ["I. Cadrage", "Note de cadrage & validation TdR", "S1"],
+        ["II. Conception", "Modules, outils KoBo/ODK ou maquettes", `S1–S${wMid}`],
+        ["III. Exécution", "Formations, collecte ou prestations", `S${wMid}–S${weeks}`],
+        ["IV. Clôture", "Évaluation, dashboard & rapport final", `S${weeks}`]
+      ];
+      document.getElementById("previewSchedule").innerHTML = phases
+        .map(([p, l, e]) => `<tr><td>${p}</td><td>${l}</td><td>${e}</td></tr>`)
+        .join("");
+
+      const honoraires = days * rate;
+      const outils = Math.round(honoraires * 0.2);
+      const logistique = Math.round(honoraires * 0.15);
+      const total = honoraires + outils + logistique;
+
+      document.getElementById("previewBudget").innerHTML = `
+        <tr><td>Honoraires d’expertise (${days} j)</td><td>${fmt(honoraires)}</td></tr>
+        <tr><td>Conception outils / supports numériques</td><td>${fmt(outils)}</td></tr>
+        <tr><td>Logistique &amp; déplacements indicatifs</td><td>${fmt(logistique)}</td></tr>
+        <tr><td><strong>Total estimatif HT/TTC (à ajuster)</strong></td><td><strong>${fmt(total)}</strong></td></tr>
+      `;
+    }
+    updateProposal();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aghanib — Accueil</title>
