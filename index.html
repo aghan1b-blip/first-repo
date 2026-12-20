@@ -49,7 +49,143 @@
       text-decoration: none;
       font-weight: 600;
       padding: 12px 20px;
+      border-radius: 10px;<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aghanib Consulting — Conseil, Données &amp; Suivi-Évaluation</title>
+  <style>
+    :root {
+      --vert: #0d9f4f;
+      --vert-fonce: #087338;
+      --bleu: #1b88d6;
+      --fond: #f4f7f6;
+      --texte: #1f2933;
+      --blanc: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--vert-fonce), var(--vert));
+      color: var(--blanc);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: 0.5px; }
+    header p { margin: 0 0 18px; color: #e6f7ee; font-weight: 500; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    nav a {
+      color: var(--blanc);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav a:hover { background: var(--bleu); }
+    main {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--blanc);
       border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--bleu);
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--vert);
+      font-size: 1.35rem;
+    }
+    ul { padding-left: 20px; margin: 0; }
+    li { margin-bottom: 10px; }
+    .cta {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--vert);
+      color: var(--blanc);
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .cta:hover { background: var(--bleu); }
+    footer {
+      background: var(--vert-fonce);
+      color: var(--blanc);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.9rem;
+    }
+    footer a { color: #bfe6ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AGHANIB CONSULTING</h1>
+    <p>Une opportunité d'apprendre auprès des experts</p>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Qui sommes-nous ?</h2>
+      <p>
+        <strong>Aghanib Consulting</strong> est un cabinet spécialisé dans l'accompagnement
+        numérique des organisations humanitaires. Nous offrons des formations et prestations
+        en gestion de projet, collecte et analyse de données, et suivi-évaluation, en appuyant
+        les initiatives locales pour le développement socio-économique et environnemental.
+      </p>
+      <a class="cta" href="services.html">Découvrir nos services</a>
+    </section>
+
+    <section class="card">
+      <h2>Nos services en bref</h2>
+      <ul>
+        <li>Formation en gestion de projets humanitaires et numériques</li>
+        <li>Conception et mise en œuvre de systèmes de collecte de données</li>
+        <li>Analyse avancée des données et intelligence décisionnelle</li>
+        <li>Suivi et évaluation (M&amp;E) des projets de développement</li>
+        <li>Accompagnement visa étudiant pour le Maroc (<em>Study Visa in Morocco</em>)</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Contact rapide</h2>
+      <p><strong>Adresse :</strong> Bamako, Mali (quartier / rue à préciser)</p>
+      <p><strong>Téléphone :</strong> <a href="tel:+22372981445">+223 72 98 14 45</a></p>
+      <p><strong>E-mail :</strong> <a href="mailto:moussaag17@gmail.com">moussaag17@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Aghanib Consulting — Bamako, Mali ·
+    <a href="contact.html">Nous contacter</a>
+  </footer>
+</body>
+</html>
+
     }
   </style>
 </head>
